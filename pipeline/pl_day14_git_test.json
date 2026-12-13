@@ -1,0 +1,18 @@
+{
+	"name": "pl_day14_git_test",
+	"properties": {
+		"description": "short wait activity",
+		"activities": [
+			{
+				"name": "Wait1",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 1
+				}
+			}
+		],
+		"annotations": []
+	}
+}
