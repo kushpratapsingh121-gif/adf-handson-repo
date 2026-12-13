@@ -1,0 +1,16 @@
+{
+	"name": "datafactoryhandson151",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "a7eac2e8-c985-47bd-a881-b28380a51d88",
+		"tenantId": "215e9385-b1b2-4ed5-9eac-b0ff0aa2ea43"
+	}
+}
