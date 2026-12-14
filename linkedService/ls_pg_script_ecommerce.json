@@ -1,0 +1,22 @@
+{
+	"name": "ls_pg_script_ecommerce",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzurePostgreSql",
+		"version": "2.0",
+		"typeProperties": {
+			"server": "localhost",
+			"port": 5432,
+			"database": "ecommerce_db",
+			"sslMode": 2,
+			"username": "postgres",
+			"authenticationType": "Basic",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJkOWI2NTQ4Yy03ZjQ1LTQ0MzMtOTlkMi0wZmFkMTUwZWY4ZmYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "shir-local-windows",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}
