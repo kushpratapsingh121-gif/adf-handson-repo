@@ -1,0 +1,36 @@
+name: ADF CI - Validate and Export ARM Template
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout ADF Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install ADF Utilities
+        run: npm install
+
+      - name: Validate ADF Resources
+        run: npm run build validate ${{ github.workspace }} /subscriptions/d2579019-647d-4537-8b31-1e877f867f93/resourceGroups/rg-adf-handson/providers/Microsoft.DataFactory/factories/datafactoryhandson151
+
+      - name: Export ARM Template
+        run: npm run build export ${{ github.workspace }} /subscriptions/d2579019-647d-4537-8b31-1e877f867f93/resourceGroups/rg-adf-handson/providers/Microsoft.DataFactory/factories/datafactoryhandson151 "ArmTemplate"
+
+      - name: Upload ARM Template Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: adf-arm-templates
+          path: ${{ github.workspace }}/ArmTemplate
