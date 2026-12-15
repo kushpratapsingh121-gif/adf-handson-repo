@@ -1,0 +1,87 @@
+{
+	"name": "pl_master_metadata_orchestrator",
+	"properties": {
+		"activities": [
+			{
+				"name": "lk_active_tables",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "PostgreSqlV2Source",
+						"query": "SELECT control_id,\n       source_schema,\n       source_table,\n       watermark_column,\n       TO_CHAR(last_watermark, 'YYYY-MM-DD HH24:MI:SS') AS last_watermark,\n       sink_container,\n       sink_folder\nFROM public.etl_control_tables\nWHERE is_active = TRUE\nORDER BY control_id;",
+						"queryTimeout": "02:00:00"
+					},
+					"dataset": {
+						"referenceName": "ds_postgres_table_param",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_schema_name": "public",
+							"p_table_name": "etl_control_tables"
+						}
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "fe_ingest_tables",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "lk_active_tables",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('lk_active_tables').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "ep_ingest_single_table",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "pl_ingest_table_incremental",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true,
+								"parameters": {
+									"p_control_id": {
+										"value": "@item().control_id",
+										"type": "Expression"
+									},
+									"p_source_schema": "@item().source_schema",
+									"p_source_table": "@item().source_table",
+									"p_watermark_col": "@item().watermark_column",
+									"p_last_watermark": "@item().last_watermark",
+									"p_sink_container": "@item().sink_container",
+									"p_sink_folder": "@item().sink_folder"
+								}
+							}
+						}
+					]
+				}
+			}
+		],
+		"annotations": []
+	}
+}
