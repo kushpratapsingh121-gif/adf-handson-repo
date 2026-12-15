@@ -8,7 +8,7 @@
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
+					"retry": 2,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
@@ -53,7 +53,7 @@
 				],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
+					"retry": 2,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
@@ -137,7 +137,7 @@
 				],
 				"policy": {
 					"timeout": "0.12:00:00",
-					"retry": 0,
+					"retry": 2,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
@@ -153,6 +153,42 @@
 							"type": "Query",
 							"text": {
 								"value": "@concat('UPDATE public.etl_control_tables SET last_watermark = ''', activity('lk_get_new_watermark').output.firstRow.new_watermark, ''', last_run_status = ''SUCCESS'', last_updated = CURRENT_TIMESTAMP WHERE control_id = ', string(pipeline().parameters.p_control_id), ' AND ''', activity('lk_get_new_watermark').output.firstRow.new_watermark, ''' > ''', pipeline().parameters.p_last_watermark, '''')",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			},
+			{
+				"name": "scr_log_failure",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "cp_incremental_to_bronze",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "ls_pg_script_ecommerce",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "@concat('UPDATE public.etl_control_tables SET last_run_status = ''FAILED'', last_updated = CURRENT_TIMESTAMP WHERE control_id = ', string(pipeline().parameters.p_control_id))",
 								"type": "Expression"
 							}
 						}
