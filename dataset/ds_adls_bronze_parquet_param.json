@@ -15,8 +15,7 @@
 				"defaultValue": "ecommerce/orders"
 			},
 			"p_file_name": {
-				"type": "string",
-				"defaultValue": "orders_001.parquet"
+				"type": "string"
 			}
 		},
 		"annotations": [],
