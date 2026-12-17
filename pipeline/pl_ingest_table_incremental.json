@@ -194,7 +194,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "INSERT INTO public.pipeline_run_audit (\npipeline_run_id, pipeline_name, table_name, status, rows_copied, error_message\n)\nVALUES (\n'debug-test',\n'pl_ingest_table_incremental',\n'orders_invalid_test',\n'FAILED',\n0,\n'test failure from lookup'\n);",
+								"value": "@concat(\n'INSERT INTO public.pipeline_run_audit (pipeline_run_id, pipeline_name, table_name, status, rows_copied, error_message) VALUES (''',\npipeline().RunId,\n''', ''',\npipeline().Pipeline,\n''', ''',\npipeline().parameters.p_source_table,\n''', ''FAILED'', 0, ''',\nreplace(activity('lk_get_new_watermark').Error.Message, '''', ''''''),\n''');'\n)",
 								"type": "Expression"
 							}
 						}
