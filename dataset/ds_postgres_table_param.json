@@ -1,0 +1,32 @@
+{
+	"name": "ds_postgres_table_param",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_postgresql_ecommerce",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_schema_name": {
+				"type": "string",
+				"defaultValue": "public"
+			},
+			"p_table_name": {
+				"type": "string",
+				"defaultValue": "orders"
+			}
+		},
+		"annotations": [],
+		"type": "PostgreSqlV2Table",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().p_schema_name",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().p_table_name",
+				"type": "Expression"
+			}
+		}
+	}
+}
