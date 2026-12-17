@@ -165,12 +165,6 @@
 				"type": "Script",
 				"dependsOn": [
 					{
-						"activity": "cp_incremental_to_bronze",
-						"dependencyConditions": [
-							"Failed"
-						]
-					},
-					{
 						"activity": "lk_get_new_watermark",
 						"dependencyConditions": [
 							"Failed"
