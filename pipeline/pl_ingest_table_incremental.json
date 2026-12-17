@@ -169,6 +169,12 @@
 						"dependencyConditions": [
 							"Failed"
 						]
+					},
+					{
+						"activity": "lk_get_new_watermark",
+						"dependencyConditions": [
+							"Failed"
+						]
 					}
 				],
 				"policy": {
@@ -188,7 +194,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "INSERT INTO public.pipeline_run_audit (\n    pipeline_run_id, pipeline_name, table_name, status, rows_copied, error_message\n)\nVALUES (\n    '@{pipeline().RunId}',\n    '@{pipeline().Pipeline}',\n    '@{pipeline().parameters.p_source_table}',\n    'FAILED',\n    0,\n    '@{replace(activity('cp_incremental_to_bronze').Error.Message, '''', '''''')}'\n);\n",
+								"value": "INSERT INTO public.pipeline_run_audit (\npipeline_run_id, pipeline_name, table_name, status, rows_copied, error_message\n)\nVALUES (\n'@{pipeline().RunId}',\n'@{pipeline().Pipeline}',\n'@{pipeline().parameters.p_source_table}',\n'FAILED',\n0,\n'@{replace(coalesce(activity('cp_incremental_to_bronze').Error.Message, activity('lk_get_new_watermark').Error.Message, 'Unknown failure'), '''', '''''')}'\n);",
 								"type": "Expression"
 							}
 						}
