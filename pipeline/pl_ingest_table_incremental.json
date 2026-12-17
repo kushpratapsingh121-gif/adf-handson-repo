@@ -194,7 +194,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "INSERT INTO public.pipeline_run_audit (\npipeline_run_id, pipeline_name, table_name, status, rows_copied, error_message\n)\nVALUES (\n'@{pipeline().RunId}',\n'@{pipeline().Pipeline}',\n'@{pipeline().parameters.p_source_table}',\n'FAILED',\n0,\n'@{replace(coalesce(activity('cp_incremental_to_bronze').Error.Message, activity('lk_get_new_watermark').Error.Message, 'Unknown failure'), '''', '''''')}'\n);",
+								"value": "INSERT INTO public.pipeline_run_audit (\npipeline_run_id, pipeline_name, table_name, status, rows_copied, error_message\n)\nVALUES (\n'debug-test',\n'pl_ingest_table_incremental',\n'orders_invalid_test',\n'FAILED',\n0,\n'test failure from lookup'\n);",
 								"type": "Expression"
 							}
 						}
